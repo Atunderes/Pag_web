@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #dbe7ff;
+        }
+
+        .profile-card {
+            width: 300px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .profile-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .profile-card h2 {
+            font-size: 1.5em;
+            margin: 0;
+        }
+
+        .profile-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .tabs {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .tab:hover {
+            color: #007bff;
+        }
+
+        .tab.active {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+        }
+
+        .tab-content {
+            display: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .logout-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #d9534f;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background-color: #c9302c;
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Welcome</h1>
+   
+    <div class="profile-card">
+        <img src="d.png" alt="Foto del estudiante">
+        <h2>Nombre del Estudiante</h2>
+        <p><strong>Matrícula:</strong> 24-05-2407</p>
+        <p><strong>Nivel:</strong> A1</p>
+        <p><strong>Correo electrónico:</strong> mantequilla@correo.com</p>
+    
+        <!-- Botón de Cerrar Sesión -->
+        <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+
+        <!-- Pestañas (Horario e Historial) -->
+        <div class="tabs">
+            <div class="tab active" onclick="mostrarTab('horario')">Horario</div>
+            <div class="tab" onclick="mostrarTab('historial')">Historial de Materias</div>
+        </div>
+
+        <!-- Contenido de cada pestaña -->
+        <div id="horario" class="tab-content active">
+            <p><strong>Plan: Sabatino</strong></p>
+            <p><strong>Horario:</strong></p>
+            <ul>
+                <li>Lectura de textos II - 10:00 AM</li>
+                <li>Listening II - 12:00 PM</li>
+                <li>Gramática - 2:00 PM</li>
+                <!-- Agrega más materias según sea necesario -->
+            </ul>
+        </div>
+        <div id="historial" class="tab-content">
+            <p><strong>Historial de Materias:</strong></p>
+            <ul>
+                <li>Lectura de textos I - Calificación: A</li>
+                <li>Listening I - Calificación: B</li>
+                <li>Gramática I - Calificación: A</li>
+                <!-- Agrega más materias según sea necesario -->
+            </ul>
+        </div>
+
+    </div>
+    <script>
+        function cerrarSesion() {
+            alert("Cerrando sesión...");
+            // Aquí puedes agregar la lógica de cierre de sesión, redirigir a la página de inicio, etc.
+        }
+
+        function mostrarTab(tabId) {
+            // Oculta todos los contenidos de las pestañas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Desactiva todas las pestañas
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Muestra el contenido de la pestaña seleccionada
+            document.getElementById(tabId).classList.add('active');
+
+            // Activa la pestaña seleccionada
+            document.querySelector(`.tab[onclick="mostrarTab('${tabId}')"]`).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
+    </main>
+</body>
+</html>

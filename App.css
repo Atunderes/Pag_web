@@ -1,0 +1,182 @@
+/* Global styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #040404; /* Color global del texto */
+}
+
+/* Navbar styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #141452;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.nav-links a:hover {
+  color: #ffffff; /* Cambiar color del texto de los enlaces en hover */
+}
+
+/* Carrusel section styles */
+.slider {
+  background: white;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, .125);
+  height: 300px;  /* Ajustar altura */
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  width: 100%;  /* Ajustar al 100% del ancho de la página */
+  max-width: 100%;
+}
+
+.slider::before,
+.slider::after {
+  content: "";
+  height: 300px;  /* Ajustar altura */
+  position: absolute;
+  width: auto;  /* Ajustar el ancho del gradiente */
+  z-index: 2;
+}
+
+.slider::after {
+  right: 0;
+  top: 0;
+  transform: rotateZ(180deg);
+}
+
+.slider::before {
+  left: 0;
+  top: 0;
+}
+
+.slide-track {
+  animation: scroll 90s linear infinite;  /* Ajustar la duración a 90s */
+  display: flex;
+  width: calc(500px * 12);  /* Ajusta según el número de imágenes y su nuevo tamaño */
+}
+
+.slide {
+  height: 300px;  /* Ajustar altura */
+  width: 500px;  /* Ajustar ancho */
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-500px * 6)); }  /* Ajustar según el nuevo tamaño de las imágenes */
+}
+
+/* Courses section styles */
+.courses-section {
+  background-color: #e5e7e9 ;
+  padding: 20px;
+}
+
+.courses-section h1,
+.courses-section h3,
+.courses-section p,
+.courses-section a {
+  color: #000000; /* Color del texto fuera de los recuadros */
+}
+
+.courses {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+}
+
+.course-item {
+  text-align: center;
+  background-color: #141452; /* Fondo blanco para cada opción */
+  border-radius: 10px;
+  padding: 10px;
+  position: relative;
+  overflow: hidden; /* Asegura que el contenido dentro del curso no se desborde */
+}
+
+.course-item p {
+  color: #ffffff; /* Color del texto de los nombres de cursos */
+}
+
+.course-item img {
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+}
+
+.course-item::after {
+  content: attr(data-hover); /* Contenido del hover */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(208, 36, 30, 0.8); /* Fondo rojo con transparencia */
+  color: #ffffff; /* Color del texto del cuadro de texto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  padding: 20px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.course-item:hover::after {
+  opacity: 1; /* Mostrar cuadro de texto al hacer hover */
+}
+
+.courses-section p {
+  color: #ffffff; /* Color del texto fuera del hover */
+}
+
+.courses-section a {
+  color: #000000; /* Color del enlace "¡Conoce más!" */
+  text-decoration: underline;
+}
+
+.courses-section a:hover {
+  color: #EE2A23; /* Cambiar color del enlace al pasar el mouse */
+}
+
+/* Footer styles */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #333;
+  color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .courses {
+    flex-direction: column;
+    align-items: center;
+  }
+}
