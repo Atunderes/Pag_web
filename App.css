@@ -13,7 +13,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 10px 20px;
-  background-color: #141452;
+  background-color: #2B91AD;
 }
 
 .logo {
@@ -87,78 +87,55 @@ body {
   100% { transform: translateX(calc(-500px * 6)); }  /* Ajustar según el nuevo tamaño de las imágenes */
 }
 
-/* Courses section styles */
-.courses-section {
-  background-color: #e5e7e9 ;
-  padding: 20px;
-}
 
-.courses-section h1,
-.courses-section h3,
-.courses-section p,
-.courses-section a {
-  color: #000000; /* Color del texto fuera de los recuadros */
-}
-
-.courses {
+.parent {
   display: flex;
-  justify-content: space-around;
-  padding: 20px;
-}
-
-.course-item {
-  text-align: center;
-  background-color: #141452; /* Fondo blanco para cada opción */
-  border-radius: 10px;
-  padding: 10px;
-  position: relative;
-  overflow: hidden; /* Asegura que el contenido dentro del curso no se desborde */
-}
-
-.course-item p {
-  color: #ffffff; /* Color del texto de los nombres de cursos */
-}
-
-.course-item img {
-  width: 150px;
-  height: 150px;
-  border-radius: 10px;
-}
-
-.course-item::after {
-  content: attr(data-hover); /* Contenido del hover */
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(208, 36, 30, 0.8); /* Fondo rojo con transparencia */
-  color: #ffffff; /* Color del texto del cuadro de texto */
-  display: flex;
+  justify-content: center;   /* centra todo */
   align-items: center;
+  gap: 20;
+  width: 100%;
+  height: 400px;
+}
+
+/* estilos generales */
+.cuadro {
+  width: 48%;                
+  height: 95%;
+  display: flex;
   justify-content: center;
-  font-size: 1rem;
-  padding: 20px;
-  box-sizing: border-box;
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+  align-items: center;
+  color: white;
+  font-size: 24px;
+  position: relative;
 }
 
-.course-item:hover::after {
-  opacity: 1; /* Mostrar cuadro de texto al hacer hover */
+/* izquierda */
+.izquierdo {
+  background-image: url('img/filtro1.jpg'); 
+  background-size: cover;
+  background-position: center;
+  border-right: 20px solid white; /* división en medio */
 }
 
-.courses-section p {
-  color: #ffffff; /* Color del texto fuera del hover */
+/* derecha */
+.derecho {
+  background-image: url('img/filtro2.jpg'); 
+  background-size: cover;
+  background-position: center;
 }
 
-.courses-section a {
-  color: #000000; /* Color del enlace "¡Conoce más!" */
-  text-decoration: underline;
+/* efecto oscuro encima */
+.cuadro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
 }
 
-.courses-section a:hover {
-  color: #EE2A23; /* Cambiar color del enlace al pasar el mouse */
+/* texto encima */
+.cuadro h2 {
+  position: relative;
+  z-index: 2;
 }
 
 /* Footer styles */
